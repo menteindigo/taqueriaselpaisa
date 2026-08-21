@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100E0B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="El Paisa">
+<title>Revisión Operativa · Taquerías El Paisa</title>
+<style>
+:root{
+  --carbon:#100E0B; --surf:#1B1713; --surf2:#28221B; --surf3:#383026;
+  --bone:#F4EDDF; --muted:#A2988A; --linea:rgba(244,237,223,.12);
+  --verde:#5EA83B; --ambar:#EFA51C; --rojo:#D8411E; --brasa:#E4501E;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--carbon);min-height:100%}
+body{color:var(--bone);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%;overscroll-behavior-y:contain}
+body,body *{max-width:100%}
+p,h1,h2,span,div{overflow-wrap:anywhere}
+.disp{font-family:"Arial Narrow","Helvetica Neue Condensed",ui-sans-serif,sans-serif;
+  font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:.98}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:560px;margin:0 auto;
+  padding:calc(18px + env(safe-area-inset-top)) clamp(14px,4.4vw,20px) calc(46px + env(safe-area-inset-bottom));
+  padding-left:max(clamp(14px,4.4vw,20px),env(safe-area-inset-left));
+  padding-right:max(clamp(14px,4.4vw,20px),env(safe-area-inset-right))}
+button{font-family:inherit;font-size:16px;cursor:pointer;border:none;background:none;color:inherit;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+input,select,textarea{font-family:inherit;font-size:16px}
+.franja{height:4px;border-radius:2px;margin-bottom:18px;
+  background:linear-gradient(90deg,var(--brasa),var(--ambar) 55%,var(--verde))}
+.oro{color:var(--ambar)}
+.brasa{position:relative}
+.brasa::before{content:"";position:absolute;left:-40px;right:-40px;top:-120px;height:260px;
+  background:radial-gradient(60% 100% at 50% 100%,rgba(228,80,30,.30),rgba(228,80,30,.10) 45%,transparent 72%);
+  pointer-events:none}
+.brasa>*{position:relative}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0}
+.t-hero{font-size:clamp(30px,9.5vw,42px)}
+.t-h2{font-size:clamp(23px,7vw,30px)}
+.t-h3{font-size:clamp(21px,6.2vw,28px)}
+.t-punto{font-size:clamp(18px,5.4vw,24px);line-height:1.28;font-weight:700;hyphens:auto}
+.t-score{font-size:clamp(44px,15vw,64px)}
+.t-score-sm{font-size:clamp(34px,11vw,46px)}
+.t-calif{font-size:clamp(18px,5.5vw,23px)}
+.card{background:var(--surf);border:1px solid var(--linea);border-radius:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;
+  padding:15px 16px;border-radius:12px;font-weight:700;font-size:clamp(14.5px,4vw,16px);line-height:1.2;
+  transition:transform .08s ease}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--ambar);color:#211400}
+.btn-primary:disabled{background:var(--surf3);color:var(--muted);cursor:not-allowed}
+.btn-ghost{background:var(--surf2);color:var(--bone);border:1px solid var(--linea)}
+.field{width:100%;background:var(--surf2);border:1px solid var(--linea);border-radius:10px;
+  padding:14px;color:var(--bone);min-height:50px;-webkit-appearance:none;appearance:none}
+.field::placeholder{color:var(--muted)}
+select.field{padding-right:40px;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A2988A' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+textarea.field{min-height:64px;resize:vertical}
+label.lbl{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;margin-bottom:7px}
+.chiprow{display:flex;gap:8px}
+.chip{flex:1;min-height:50px;padding:13px 8px;border-radius:10px;background:var(--surf2);
+  border:1px solid var(--linea);font-weight:700;font-size:clamp(13px,3.8vw,15px);color:var(--muted)}
+.chip.on{background:var(--bone);color:var(--carbon);border-color:var(--bone)}
+.rail{display:flex;gap:3px;height:6px;margin:14px 0 0}
+.tick{flex:1;border-radius:2px;background:var(--surf3);transition:background .2s}
+.tick.v{background:var(--verde)}.tick.a{background:var(--ambar)}.tick.r{background:var(--rojo)}
+.tick.n{background:var(--muted)}.tick.p{background:var(--surf3)}.tick.cur{background:var(--bone)}
+.ans{display:flex;align-items:center;gap:13px;width:100%;min-height:60px;
+  padding:clamp(14px,4vw,18px) clamp(13px,4vw,16px);border-radius:14px;border:2px solid var(--linea);
+  background:var(--surf2);font-weight:700;font-size:clamp(15px,4.3vw,17px);text-align:left;line-height:1.2}
+.ans .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;
+  font-size:14px;color:#100E0B}
+.ans.v.on{background:rgba(94,168,59,.17);border-color:var(--verde)}
+.ans.a.on{background:rgba(239,165,28,.17);border-color:var(--ambar)}
+.ans.r.on{background:rgba(216,65,30,.17);border-color:var(--rojo)}
+.ans.n.on{background:rgba(162,152,138,.16);border-color:var(--muted)}
+.rango{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:rgba(239,165,28,.10);
+  border:1px solid rgba(239,165,28,.35);border-radius:10px;padding:10px 12px;margin:0 0 18px;
+  font-size:clamp(13px,3.8vw,15px)}
+.rango b{color:var(--ambar)}
+.tagmed{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ambar);
+  border:1px solid var(--ambar);border-radius:5px;padding:2px 5px}
+.medbox{margin-top:16px;background:var(--surf);border:1px solid var(--ambar);border-radius:14px;padding:15px}
+.medrow{display:flex;align-items:center;gap:10px}
+.medrow input{flex:1;min-height:56px;font-size:22px;font-weight:700;text-align:center}
+.unidad{font-size:18px;font-weight:700;color:var(--ambar);width:auto;white-space:nowrap}
+.fuera{display:flex;gap:8px;margin-top:10px;background:rgba(216,65,30,.14);border:1px solid rgba(216,65,30,.5);
+  border-radius:9px;padding:9px 11px;font-size:13.5px;font-weight:700;color:var(--rojo)}
+.dentro{margin-top:10px;font-size:13px;font-weight:700;color:var(--verde)}
+.pegado{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;
+  box-shadow:0 10px 26px rgba(16,14,11,.75)}
+.tile{display:block;width:100%;text-align:left;padding:15px;border-radius:12px;background:var(--surf);
+  border:1px solid var(--linea);margin-bottom:9px}
+.tile.done{border-color:rgba(94,168,59,.45)}
+.tile:disabled{opacity:.45}
+.bar{height:8px;border-radius:4px;background:var(--surf3);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:4px}
+.tabs{display:flex;gap:4px;background:var(--surf);border:1px solid var(--linea);border-radius:12px;
+  padding:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;min-width:82px;min-height:44px;padding:10px 12px;border-radius:9px;
+  font-size:clamp(12px,3.5vw,14px);font-weight:700;color:var(--muted);white-space:nowrap}
+.tabs button.on{background:var(--surf3);color:var(--bone)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;
+  border-bottom:1px solid var(--linea)}
+.badge{font-size:11px;font-weight:700;padding:4px 8px;border-radius:20px}
+.link{color:var(--ambar);font-weight:700;font-size:14px;display:inline-flex;align-items:center;
+  min-height:44px;padding:6px 2px}
+.filtros{display:grid;gap:8px}
+.fila2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:400px){.fila2{grid-template-columns:1fr}}
+.aviso{padding:10px 16px;font-size:13px;font-weight:700;text-align:center}
+.aviso.rojo{background:var(--rojo);color:#fff}
+.aviso.gris{background:var(--surf3);color:var(--bone)}
+.cargando{padding:80px 20px;text-align:center;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="cargando">Cargando…</div></div>
+
+<script>
+/* ==========================================================================
+   CONFIGURACIÓN — lo único que hay que editar en todo el archivo.
+   Elige UNA de las dos opciones y deja la otra vacía.
+
+   OPCIÓN A · Google Sheets (más simple, los datos caen en una hoja tuya)
+     Pega la dirección de la aplicación web de Apps Script, la que
+     termina en /exec
+     var API = "https://script.google.com/macros/s/AKfy.../exec";
+
+   OPCIÓN B · Supabase (base de datos de verdad, escala mejor)
+     Pega la URL del proyecto y la llave pública "anon".
+     var SUPABASE_URL = "https://xxxxxxxx.supabase.co";
+     var SUPABASE_KEY = "eyJhbGciOi...";
+
+   Si dejas las tres vacías, la app corre en MODO PRUEBA y guarda solo en
+   este dispositivo. Sirve para enseñarla, no para operar.
+   ========================================================================== */
+var API = "";
+var SUPABASE_URL = "";
+var SUPABASE_KEY = "";
+
+var MODO = API ? "sheets" : ((SUPABASE_URL && SUPABASE_KEY) ? "supabase" : "local");
+
+/* ========================= catálogo base ========================= */
+function P(t, med){ return med ? {t:t, med:med} : {t:t, med:null}; }
+
+var CAT_BASE = {
+  sucursales: ["Arámburo CSL","Leona Vicario CSL","San José del Cabo","La Paz","Mazatlán","Guadalajara"],
+  areas: [
+    { id:"parrilla", nombre:"Parrilla", responsableLbl:"Parrillero responsable", momentos:{
+      inicio:[
+        P("Carbón encendido correctamente (temperatura uniforme)"),
+        P("Parrilla limpia y lista para uso"),
+        P("Freidora limpia y con aceite en buen estado"),
+        P("Área ordenada y sin residuos"),
+        P("Tortillas con gramaje correcto",{lbl:"Peso real de la tortilla",unidad:"g",ref:"20 a 30 g",min:20,max:30}),
+        P("Carne disponible y lista para asar"),
+        P("Carne correctamente sazonada"),
+        P("Pastor bien montado y listo para uso"),
+        P("Papas y cebollas listas para preparación")
+      ],
+      durante:[
+        P("Carne colocada en parrilla con grasa hacia el parrillero"),
+        P("Carne colocada horizontal (perpendicular a parrilla)"),
+        P("Corte de carne en cubos aprox. 1 cm"),
+        P("La carne NO se regresa a plancha"),
+        P("Carne cortada va directo a cazuela"),
+        P("Carne por taco",{lbl:"Peso real de carne por taco",unidad:"g",ref:"aprox. 45 g"}),
+        P("Pastor bien cocido (NO quemado)"),
+        P("Papas en punto correcto"),
+        P("Queso bien derretido en papa"),
+        P("Cebolla asada cortada en forma de flor"),
+        P("Cebolla área de pastor en cubos pequeños"),
+        P("Cilantro bien picado"),
+        P("Queso rallado disponible y NO apelmazado"),
+        P("Área limpia durante operación"),
+        P("Freidora limpia durante turno"),
+        P("Utensilios en orden"),
+        P("Sin acumulación de residuos")
+      ],
+      cierre:[
+        P("Parrilla completamente limpia"),
+        P("Freidora limpia y apagada correctamente"),
+        P("Área ordenada"),
+        P("Insumos resguardados correctamente"),
+        P("No hay desperdicio excesivo visible")
+      ]
+    }},
+    { id:"cocina", nombre:"Cocina", responsableLbl:"Cocinero responsable", momentos:{
+      inicio:[
+        P("Refrigerador: temperatura del equipo verificada",{lbl:"Temperatura del refrigerador",unidad:"°C",ref:"0 a 4 °C",min:0,max:4}),
+        P("Refrigerador: stocks mínimos verificados y resurtidos"),
+        P("Refrigerador: puerta y exterior limpios"),
+        P("Refrigerador #1 acomodado por niveles (tripa y cabeza de lomo, taco macho, camarón y pescado, quesos)"),
+        P("Refrigerador de producción acomodado por puertas (verdura, cebolla curtida, repollo, salsas)"),
+        P("Congelador: temperatura del equipo verificada",{lbl:"Temperatura del congelador",unidad:"°C",ref:"-18 °C o menos",max:-18}),
+        P("Congelador: conteo de existencias de inicio realizado"),
+        P("Congelador acomodado (camarón y pescado a la izquierda, pollo al centro, chorizo a la derecha)"),
+        P("PEPS respetado en refrigerador y congelador"),
+        P("Congelador: tapa bien cerrada"),
+        P("Plancha: llaves cerradas antes de abrir la llave de paso"),
+        P("Plancha: limpieza de inicio de turno realizada"),
+        P("Plancha: flautas encendidas con encendedor y estables"),
+        P("Freidora lavada por dentro y por fuera"),
+        P("Freidora rellenada con aceite limpio",{lbl:"Aceite cargado",unidad:"L",ref:"20 L"}),
+        P("Freidora: registro de fecha de rellenado y de desecho al día (cambio cada 2 días)"),
+        P("Freidora en temperatura de servicio",{lbl:"Temperatura de la freidora",unidad:"°C",ref:"180 °C"}),
+        P("Contenedor de carbón limpio por dentro y por fuera"),
+        P("Contenedor de carbón cargado (2 costales, 60 kg)"),
+        P("Trompo de pastor: equipo limpio y plancha encendida"),
+        P("Trompo montado conforme al estándar (adobo, forma y piña en la varilla)"),
+        P("Trompo quemado 10 minutos antes del servicio"),
+        P("Licuadoras (convencional e industrial) conectadas, limpias y con cuchillas en buen estado"),
+        P("Área de tortillas limpia y con bote de basura colocado"),
+        P("Mesa de tortillas acomodada según estándar (15 platos ovalados, 15 redondos, 15 cebolleros, prensa, charola, hielera)"),
+        P("Bote de queso del área de tortillas surtido",{lbl:"Queso en el bote",unidad:"L",ref:"3 a 4 L",min:3,max:4})
+      ],
+      durante:[
+        P("Refrigeradores limpios y resurtidos durante la operación"),
+        P("Plancha despejada de sartenes que no se están usando"),
+        P("Área de plancha limpia durante la operación"),
+        P("Producto colocado en canastilla, nunca directo al aceite"),
+        P("Producto dorado conforme a receta estándar"),
+        P("Producto escurrido sobre la misma canastilla"),
+        P("Freidora se mantiene en temperatura",{lbl:"Temperatura de la freidora",unidad:"°C",ref:"180 °C"}),
+        P("Freidora limpia en todo momento"),
+        P("Área del contenedor de carbón limpia"),
+        P("Comandas de pastor preparadas conforme a la demanda"),
+        P("Área del trompo limpia durante el servicio"),
+        P("Licuadoras limpias durante el turno"),
+        P("Área de tortillas limpia y basura sacada cuando se requiere")
+      ],
+      cierre:[
+        P("Refrigerador: limpieza general realizada"),
+        P("Refrigerador: temperatura de cierre verificada",{lbl:"Temperatura del refrigerador",unidad:"°C",ref:"0 a 4 °C",min:0,max:4}),
+        P("Requisición del siguiente día capturada en sistema"),
+        P("Congelador: conteo de existencias de cierre realizado"),
+        P("Congelador: temperatura de cierre verificada",{lbl:"Temperatura del congelador",unidad:"°C",ref:"-18 °C o menos",max:-18}),
+        P("Congelador: superficies externas limpias"),
+        P("Plancha limpia al término del turno"),
+        P("Plancha: llave de gas cerrada"),
+        P("Freidora: perilla de grados en 0 °C y encendido apagado"),
+        P("Freidora: gas cerrado"),
+        P("Aceite filtrado y almacenado en olla metálica de al menos 20 L"),
+        P("Aceite enfriando en zona baja y segura"),
+        P("Freidora lavada con agua caliente y jabón suave, y secada"),
+        P("Contenedor de carbón limpio por fuera"),
+        P("Trompo: equipo apagado, llave de gas cerrada y varilla desmontada"),
+        P("Trompo: varilla y plancha lavadas"),
+        P("Sobrante de pastor pesado y registrado como merma"),
+        P("Licuadoras lavadas, secas, desconectadas y montadas con el vaso destapado"),
+        P("Mesa de tortillas reacomodada según estándar y piso barrido y trapeado"),
+        P("Botes de basura lavados al término del turno"),
+        P("Área de cocina limpia y ordenada"),
+        P("Llave principal de gas cerrada")
+      ]
+    }},
+    { id:"recepcion", nombre:"Recepción", responsableLbl:"Quién recibió la mercancía",
+      soloMomentos:["inicio"], momLbl:{inicio:"Al recibir mercancía"}, momentos:{
+      inicio:[
+        P("Embutidos: empaque limpio, íntegro, completo y pegado al producto (alto vacío)"),
+        P("Embutidos: fecha de consumo vigente y caducidad no vencida"),
+        P("Embutidos: color y olor característicos, sin babosidad ni materia extraña"),
+        P("Lácteos: a base de leche pasteurizada, empaque íntegro y caducidad vigente"),
+        P("Lácteos: sin hongos ni partículas extrañas"),
+        P("Huevo: limpio, con cascarón entero y sin excremento ni sangre"),
+        P("Cereales, granos, harinas y secos: color y olor característicos, sin moho"),
+        P("Cereales y secos: sin infestaciones ni coloración ajena al producto"),
+        P("Enlatados: íntegros, sin abombamiento, óxido, fugas ni abolladuras"),
+        P("Enlatados: fecha de caducidad vigente"),
+        P("Preenvasados: envase íntegro, completamente sellado y sin fugas"),
+        P("Preenvasados: caducidad vigente y sin evidencia de fauna nociva"),
+        P("Pescado: agallas rojo brillante y húmedas, ojos saltones y transparentes"),
+        P("Pescado: textura firme y olor característico (no agrio ni a amoniaco)"),
+        P("Carnes: res rojo brillante, cerdo rosa pálido, pollo blanco o ligeramente rosado"),
+        P("Carnes: textura firme y elástica, sin viscosidad ni olor putrefacto"),
+        P("Frutas y vegetales: apariencia fresca, textura firme y olor característico"),
+        P("Frutas y vegetales: sin mohos ni magulladuras"),
+        P("Refrigerados: temperatura de llegada",{lbl:"Temperatura de refrigerados",unidad:"°C",ref:"4 °C o menos",max:4}),
+        P("Congelados: temperatura de llegada",{lbl:"Temperatura de congelados",unidad:"°C",ref:"-18 °C o menos",max:-18}),
+        P("Congelados: sin signos de descongelación"),
+        P("Producto que no cumple: se solicitó el cambio y se regresó al proveedor")
+      ],
+      durante:[], cierre:[]
+    }}
+  ]
+};
+
+var MOMENTOS=[{id:"inicio",nombre:"Inicio de turno"},{id:"durante",nombre:"Durante el turno"},{id:"cierre",nombre:"Cierre de turno"}];
+var TURNOS=["Día","Noche"];
+var VAL={
+  v:{label:"Correcto",peso:1,color:"var(--verde)",sig:"✓"},
+  a:{label:"Área de oportunidad",peso:.5,color:"var(--ambar)",sig:"!"},
+  r:{label:"Incorrecto",peso:0,color:"var(--rojo)",sig:"✕"},
+  n:{label:"No aplica",peso:null,color:"var(--muted)",sig:"–"}
+};
+var ORDEN=["v","a","r","n"];
+
+/* ========================= utilidades ========================= */
+function hoy(){ var d=new Date(); return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()); }
+function p2(n){ return n<10?"0"+n:""+n; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function calif(p){
+  if(p>=90) return {t:"Excelente",c:"var(--verde)"};
+  if(p>=75) return {t:"Buena",c:"var(--verde)"};
+  if(p>=60) return {t:"Regular",c:"var(--ambar)"};
+  return {t:"Crítica",c:"var(--rojo)"};
+}
+function momsDe(area){ return MOMENTOS.filter(function(m){ return !area.soloMomentos || area.soloMomentos.indexOf(m.id)>=0; }); }
+function lblMom(area,m){ return (area.momLbl && area.momLbl[m.id]) || m.nombre; }
+function areaPorId(id){ for(var i=0;i<cat.areas.length;i++) if(cat.areas[i].id===id) return cat.areas[i]; return cat.areas[0]; }
+function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+var RPC={ "guardar":"guardar_revision", "resultados":"obtener_resultados",
+          "catalogo":"guardar_catalogo", "cambiar-clave":"cambiar_clave" };
+
+function api(accion,datos){
+  datos=datos||{};
+  if(MODO==="sheets"){
+    var cuerpo=Object.assign({accion:accion},datos);
+    return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(cuerpo)}).then(function(r){ return r.json(); });
+  }
+  if(MODO==="supabase"){
+    var cuerpoSb;
+    if(accion==="guardar") cuerpoSb={rev:datos.rev};
+    else if(accion==="resultados") cuerpoSb={clave:datos.clave};
+    else if(accion==="catalogo") cuerpoSb={clave:datos.clave,catalogo:datos.catalogo};
+    else if(accion==="cambiar-clave") cuerpoSb={actual:datos.clave,nueva:datos.nueva};
+    else return Promise.reject(new Error("accion"));
+    return fetch(SUPABASE_URL+"/rest/v1/rpc/"+RPC[accion],{
+      method:"POST",
+      headers:{ "Content-Type":"application/json", "apikey":SUPABASE_KEY,
+                "Authorization":"Bearer "+SUPABASE_KEY },
+      body:JSON.stringify(cuerpoSb)
+    }).then(function(r){ return r.json(); });
+  }
+  return Promise.reject(new Error("sin-servidor"));
+}
+
+function pedirCatalogo(){
+  if(MODO==="sheets"){
+    return fetch(API+"?accion=catalogo").then(function(r){ return r.json(); });
+  }
+  if(MODO==="supabase"){
+    return fetch(SUPABASE_URL+"/rest/v1/rpc/obtener_catalogo",{
+      method:"POST",
+      headers:{ "Content-Type":"application/json", "apikey":SUPABASE_KEY,
+                "Authorization":"Bearer "+SUPABASE_KEY },
+      body:"{}"
+    }).then(function(r){ return r.json(); });
+  }
+  return Promise.reject(new Error("sin-servidor"));
+}
+
+/* ========================= estado ========================= */
+var cat=CAT_BASE, ses=lsGet("ses",{nombre:"",sucursal:"",turno:""}), revs=[], esAdmin=false, clave="";
+var pantalla="menu", aviso="", corriendo=null, ultima=null, sinConexion=false;
+var app=document.getElementById("app");
+
+/* ========================= arranque ========================= */
+function arrancar(){
+  var guardadas=lsGet("pendientes",[]);
+  if(MODO==="local"){
+    cat=lsGet("cat",CAT_BASE); revs=lsGet("revs",[]);
+    aviso="Modo prueba: los datos se guardan solo en este dispositivo. Falta conectar el servidor.";
+    pantalla = ses.nombre ? "menu" : "setup";
+    render(); return;
+  }
+  pedirCatalogo()
+    .then(function(d){
+      if(d && d.ok && d.catalogo && d.catalogo.areas) cat=d.catalogo;
+      pantalla = ses.nombre ? "menu" : "setup";
+      render();
+      if(guardadas.length) sincronizar();
+    })
+    .catch(function(){
+      sinConexion=true;
+      aviso="Sin conexión. Puedes capturar; se enviará cuando vuelva la señal.";
+      pantalla = ses.nombre ? "menu" : "setup";
+      render();
+    });
+}
+
+function sincronizar(){
+  var pend=lsGet("pendientes",[]);
+  if(!pend.length || MODO==="local") return;
+  var siguiente=pend[0];
+  api("guardar",{rev:siguiente}).then(function(d){
+    if(d && d.ok){
+      pend.shift(); lsSet("pendientes",pend);
+      if(pend.length) sincronizar();
+      else { sinConexion=false; if(aviso.indexOf("Sin conexión")===0){ aviso=""; render(); } }
+    }
+  }).catch(function(){ sinConexion=true; });
+}
+window.addEventListener("online",sincronizar);
+
+/* ========================= render ========================= */
+function render(){
+  var h="";
+  if(aviso) h+='<div class="aviso '+(sinConexion?"gris":"rojo")+'">'+esc(aviso)+' <button data-a="cerrar-aviso" style="text-decoration:underline">Ocultar</button></div>';
+  if(pantalla==="setup") h+=vSetup();
+  else if(pantalla==="menu") h+=vMenu();
+  else if(pantalla==="run") h+=vRun();
+  else if(pantalla==="resumen") h+=vResumen();
+  else if(pantalla==="acceso") h+=vAcceso();
+  else if(pantalla==="panel") h+=vPanel();
+  else if(pantalla==="config") h+=vConfig();
+  app.innerHTML=h;
+  if(pantalla==="run") arrancarCrono();
+}
+function ir(p){ pantalla=p; render(); window.scrollTo(0,0); }
+
+/* ========================= registro ========================= */
+var borradorSes={nombre:"",sucursal:"",turno:""};
+function vSetup(){
+  if(!borradorSes.nombre && !borradorSes.sucursal && !borradorSes.turno){
+    borradorSes={nombre:ses.nombre||"",sucursal:ses.sucursal||"",turno:ses.turno||""};
+  }
+  var ops=cat.sucursales.map(function(s){
+    return '<option value="'+esc(s)+'"'+(s===borradorSes.sucursal?" selected":"")+'>'+esc(s)+'</option>'; }).join("");
+  var chips=TURNOS.map(function(t){
+    return '<button class="chip'+(borradorSes.turno===t?" on":"")+'" data-a="turno" data-v="'+esc(t)+'">'+esc(t)+'</button>'; }).join("");
+  return '<div class="wrap brasa"><div class="franja"></div>'+
+    '<p class="eyebrow" style="margin-bottom:6px">Taquerías El Paisa</p>'+
+    '<h1 class="disp t-hero" style="margin:0 0 8px">Revisión<br><span class="oro">operativa</span></h1>'+
+    '<p style="color:var(--muted);font-size:14px;margin:0 0 26px">Dinos quién eres y dónde estás. Se queda guardado en este teléfono para que no lo teclees cada turno.</p>'+
+    '<div style="margin-bottom:18px"><label class="lbl">Tu nombre</label>'+
+      '<input class="field" id="f-nombre" placeholder="Encargado de turno" value="'+esc(borradorSes.nombre)+'"></div>'+
+    '<div style="margin-bottom:18px"><label class="lbl">Sucursal</label>'+
+      '<select class="field" id="f-suc"><option value="">Elige una sucursal</option>'+ops+'</select></div>'+
+    '<div style="margin-bottom:28px"><label class="lbl">Turno</label><div class="chiprow">'+chips+'</div></div>'+
+    '<button class="btn btn-primary" data-a="entrar">Entrar</button></div>';
+}
+
+/* ========================= menú ========================= */
+var areaSel=null;
+function vMenu(){
+  if(!areaSel) areaSel=cat.areas[0].id;
+  var area=areaPorId(areaSel), f=hoy();
+  var hechas=revs.filter(function(r){ return r.fecha===f && r.sucursal===ses.sucursal && r.turno===ses.turno && r.areaId===areaSel; });
+  var tabs=cat.areas.map(function(a){
+    return '<button class="'+(a.id===areaSel?"on":"")+'" data-a="area" data-v="'+esc(a.id)+'">'+esc(a.nombre)+'</button>'; }).join("");
+  var tiles=momsDe(area).map(function(m){
+    var n=(area.momentos[m.id]||[]).length;
+    var hecha=null; for(var i=0;i<hechas.length;i++) if(hechas[i].momento===m.id) hecha=hechas[i];
+    var der = hecha ? '<span class="badge num" style="background:'+calif(hecha.score).c+';color:#100E0B">'+hecha.score+'%</span>'
+                    : (n?'<span style="color:var(--muted);font-size:22px">›</span>':'');
+    return '<button class="tile'+(hecha?" done":"")+'" '+(n?'data-a="iniciar" data-v="'+m.id+'"':'disabled')+'>'+
+      '<div style="display:flex;justify-content:space-between;align-items:center">'+
+      '<div><div style="font-weight:700;font-size:16px">'+esc(lblMom(area,m))+'</div>'+
+      '<div style="font-size:13px;color:var(--muted);margin-top:3px">'+
+      (n?n+" puntos · ~"+Math.max(2,Math.round(n*0.35))+" min":"Sin puntos configurados")+'</div></div>'+der+'</div></button>';
+  }).join("");
+  var pie = esAdmin
+    ? '<div class="fila2" style="margin-top:26px"><button class="btn btn-ghost" data-a="ir" data-v="panel">Ver resultados</button>'+
+      '<button class="btn btn-ghost" data-a="ir" data-v="config">Configurar áreas</button></div>'
+    : '<div style="margin-top:30px;text-align:center"><button class="link" style="color:var(--muted)" data-a="ir" data-v="acceso">Acceso dirección</button></div>';
+  return '<div class="wrap"><div class="franja"></div>'+
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px">'+
+    '<div><p class="eyebrow">'+esc(ses.sucursal)+' · Turno '+esc(ses.turno)+'</p>'+
+    '<h1 class="disp t-h2" style="margin:6px 0 0">Hola, '+esc(ses.nombre.split(" ")[0])+'</h1></div>'+
+    '<button class="link" data-a="ir" data-v="setup">Cambiar</button></div>'+
+    '<div class="tabs" style="margin-bottom:18px">'+tabs+'</div>'+tiles+pie+'</div>';
+}
+
+/* ========================= revisión ========================= */
+var crono=null;
+function iniciarRevision(momId){
+  var area=areaPorId(areaSel);
+  corriendo={ areaId:area.id, momento:momId, t0:Date.now(), i:0, fase:"items",
+    resp:(area.momentos[momId]||[]).map(function(){ return {v:null,nota:"",med:""}; }),
+    responsable:"", obs:"", acciones:"", seguimiento:"" };
+  ir("run");
+}
+function arrancarCrono(){
+  if(crono) clearInterval(crono);
+  crono=setInterval(function(){
+    var el=document.getElementById("crono"); if(!el||!corriendo) return;
+    var s=Math.floor((Date.now()-corriendo.t0)/1000);
+    el.textContent=p2(Math.floor(s/60))+":"+p2(s%60);
+    el.style.color = s>600 ? "var(--ambar)" : "var(--muted)";
+  },1000);
+}
+function evaluarMedida(m,valor){
+  var n=parseFloat(valor);
+  if(!m||valor===""||isNaN(n)) return null;
+  if(m.min===undefined && m.max===undefined) return null;
+  var fuera=(m.min!==undefined&&n<m.min)||(m.max!==undefined&&n>m.max);
+  return fuera?"fuera":"dentro";
+}
+function vRun(){
+  var area=areaPorId(corriendo.areaId), puntos=area.momentos[corriendo.momento];
+  var momBase=null; for(var k=0;k<MOMENTOS.length;k++) if(MOMENTOS[k].id===corriendo.momento) momBase=MOMENTOS[k];
+  var momNom=lblMom(area,momBase);
+  if(corriendo.fase==="cierre") return vCierre(area,puntos,momNom);
+
+  var i=corriendo.i, punto=puntos[i], r=corriendo.resp[i];
+  var pideMed = !!punto.med && r.v && r.v!=="n";
+  var pideNota = r.v==="a"||r.v==="r";
+  var medListo = !pideMed || String(r.med).trim()!=="";
+  var puedeSeguir = !!r.v && medListo;
+  var pendientes = puntos.length - corriendo.resp.filter(function(x){return x.v;}).length;
+
+  var rail=puntos.map(function(_,k){ return '<i class="tick '+(k===i?"cur":(corriendo.resp[k].v||"p"))+'"></i>'; }).join("");
+  var opciones=ORDEN.map(function(k){
+    return '<button class="ans '+k+(r.v===k?" on":"")+'" data-a="responder" data-v="'+k+'">'+
+      '<span class="dot" style="background:'+VAL[k].color+'">'+VAL[k].sig+'</span>'+VAL[k].label+'</button>'; }).join("");
+
+  var h='<div class="wrap">'+
+    '<div style="display:flex;justify-content:space-between;align-items:center">'+
+    '<button class="link" data-a="salir-run">‹ Salir</button>'+
+    '<span class="num" id="crono" style="font-size:13px;color:var(--muted);font-weight:700">00:00</span></div>'+
+    '<div class="rail">'+rail+'</div>'+
+    '<p class="eyebrow" style="margin-top:16px">'+esc(area.nombre)+' · '+esc(momNom)+' · <span class="num">'+(i+1)+'/'+puntos.length+'</span></p>'+
+    '<h2 class="t-punto" style="margin:14px 0 10px">'+esc(punto.t)+'</h2>';
+  h += punto.med
+    ? '<div class="rango"><span class="tagmed">Requiere medición</span><span>Rango correcto: <b>'+esc(punto.med.ref)+'</b></span></div>'
+    : '<div style="height:18px"></div>';
+  h += '<div style="display:flex;flex-direction:column;gap:9px">'+opciones+'</div>';
+
+  if(pideMed){
+    var estado=evaluarMedida(punto.med,r.med);
+    h+='<div class="medbox"><label class="lbl" style="margin-bottom:10px">'+esc(punto.med.lbl)+' · rango '+esc(punto.med.ref)+'</label>'+
+      '<div class="medrow"><input class="field" id="f-med" type="number" inputmode="decimal" placeholder="0" value="'+esc(r.med)+'">'+
+      '<span class="unidad">'+esc(punto.med.unidad)+'</span></div><div id="estado-med">'+
+      (estado==="fuera"?'<div class="fuera">Fuera de rango. Debe estar en '+esc(punto.med.ref)+'. Marca este punto como Incorrecto y anota qué pasó.</div>':
+       estado==="dentro"?'<div class="dentro">Dentro de rango</div>':'')+'</div></div>';
+  }
+  if(pideNota){
+    h+='<div style="margin-top:16px"><label class="lbl">¿Qué encontraste?</label>'+
+      '<input class="field" id="f-nota" placeholder="Descríbelo en pocas palabras" value="'+esc(r.nota)+'"></div>';
+  }
+  if(pideMed||pideNota){
+    h+='<button class="btn btn-primary pegado" id="b-seguir" style="margin-top:14px"'+(puedeSeguir?"":" disabled")+' data-a="avanzar">'+
+      (!medListo?"Anota la medida para seguir":(i<puntos.length-1?"Siguiente punto":"Terminar"))+'</button>';
+  }
+  h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;font-size:13px;color:var(--muted);flex-wrap:wrap">'+
+    '<button class="link" data-a="anterior"'+(i===0?' style="opacity:.4"':'')+'>‹ Anterior</button>'+
+    '<span class="num">'+(pendientes===0?"Todos contestados":"Faltan "+pendientes)+'</span>'+
+    '<button class="link" data-a="avanzar"'+(puedeSeguir?"":' style="opacity:.4"')+'>Siguiente ›</button></div></div>';
+  return h;
+}
+function vCierre(area,puntos,momNom){
+  var hall=[], meds=[];
+  corriendo.resp.forEach(function(x,k){
+    if(x.v==="a"||x.v==="r") hall.push({v:x.v,nota:x.nota,t:puntos[k].t});
+    if(puntos[k].med && x.med!=="") meds.push({p:puntos[k],val:x.med});
+  });
+  var h='<div class="wrap"><p class="eyebrow">'+esc(area.nombre)+' · '+esc(momNom)+'</p>'+
+    '<h2 class="disp t-h3" style="margin:8px 0 20px">Antes de guardar</h2>'+
+    '<div style="margin-bottom:16px"><label class="lbl">'+esc(area.responsableLbl)+'</label>'+
+    '<input class="field" id="f-resp" placeholder="Nombre" value="'+esc(corriendo.responsable)+'"></div>'+
+    '<div style="margin-bottom:16px"><label class="lbl">Observaciones generales</label>'+
+    '<textarea class="field" id="f-obs" rows="2" placeholder="Opcional">'+esc(corriendo.obs)+'</textarea></div>';
+  if(hall.length){
+    h+='<div style="margin-bottom:16px"><label class="lbl">Acciones correctivas inmediatas</label>'+
+      '<textarea class="field" id="f-acc" rows="2" placeholder="Qué se corrige ahora mismo">'+esc(corriendo.acciones)+'</textarea></div>'+
+      '<div style="margin-bottom:16px"><label class="lbl">Responsable de seguimiento</label>'+
+      '<input class="field" id="f-seg" placeholder="Nombre" value="'+esc(corriendo.seguimiento)+'"></div>';
+  }
+  if(meds.length){
+    h+='<div class="card" style="padding:14px;margin-bottom:12px"><p class="eyebrow" style="margin-bottom:8px">Medidas registradas</p>'+
+      meds.map(function(o){
+        var est=evaluarMedida(o.p.med,o.val);
+        return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0">'+
+          '<span>'+esc(o.p.med.lbl)+'</span><span class="num" style="font-weight:700;text-align:right;'+
+          (est==="fuera"?"color:var(--rojo)":"")+'">'+esc(o.val)+' '+esc(o.p.med.unidad)+
+          ' <em style="color:var(--muted);font-weight:400">(rango '+esc(o.p.med.ref)+')</em></span></div>';
+      }).join("")+'</div>';
+  }
+  h+='<div class="card" style="padding:14px;margin-bottom:20px"><p class="eyebrow" style="margin-bottom:8px">'+hall.length+' hallazgo(s)</p>'+
+    (hall.length?hall.map(function(x){
+      return '<div style="display:flex;gap:9px;font-size:14px;padding:5px 0"><span style="color:'+VAL[x.v].color+';font-weight:700">'+VAL[x.v].sig+'</span>'+
+        '<span>'+esc(x.t)+(x.nota?' <em style="color:var(--muted)">— '+esc(x.nota)+'</em>':'')+'</span></div>';
+    }).join(""):'<p style="font-size:14px;color:var(--muted);margin:0">Todo salió correcto en esta revisión.</p>')+'</div>'+
+    '<button class="btn btn-primary" data-a="guardar-rev">Guardar revisión</button>'+
+    '<button class="btn btn-ghost" style="margin-top:9px" data-a="volver-puntos">Volver a los puntos</button></div>';
+  return h;
+}
+function leerCierre(){
+  var g=function(id){ var e=document.getElementById(id); return e?e.value:""; };
+  corriendo.responsable=g("f-resp"); corriendo.obs=g("f-obs");
+  corriendo.acciones=g("f-acc"); corriendo.seguimiento=g("f-seg");
+}
+function guardarRevision(){
+  leerCierre();
+  var area=areaPorId(corriendo.areaId), puntos=area.momentos[corriendo.momento];
+  var momBase=null; for(var k=0;k<MOMENTOS.length;k++) if(MOMENTOS[k].id===corriendo.momento) momBase=MOMENTOS[k];
+  var evaluados=corriendo.resp.filter(function(x){ return x.v && VAL[x.v].peso!==null; });
+  var suma=evaluados.reduce(function(a,x){ return a+VAL[x.v].peso; },0);
+  var score=evaluados.length?Math.round(suma/evaluados.length*100):0;
+  var rev={
+    id:Date.now()+"-"+Math.random().toString(36).slice(2,7),
+    ts:new Date().toISOString(), fecha:hoy(),
+    auditor:ses.nombre, sucursal:ses.sucursal, turno:ses.turno,
+    areaId:area.id, areaNombre:area.nombre, momento:corriendo.momento, momentoNombre:lblMom(area,momBase),
+    responsable:corriendo.responsable, obs:corriendo.obs, acciones:corriendo.acciones, seguimiento:corriendo.seguimiento,
+    duracionSeg:Math.floor((Date.now()-corriendo.t0)/1000), score:score,
+    naCount:corriendo.resp.filter(function(x){return x.v==="n";}).length,
+    items:puntos.map(function(p,k){
+      return { t:p.t, v:corriendo.resp[k].v, nota:corriendo.resp[k].nota, med:corriendo.resp[k].med,
+        medLbl:p.med?p.med.lbl:"", unidad:p.med?p.med.unidad:"", ref:p.med?p.med.ref:"" };
+    })
+  };
+  ultima=rev; revs.push(rev);
+  if(MODO==="local"){ lsSet("revs",revs); corriendo=null; ir("resumen"); return; }
+  var pend=lsGet("pendientes",[]); pend.push(rev); lsSet("pendientes",pend);
+  corriendo=null; ir("resumen"); sincronizar();
+}
+function vResumen(){
+  var rev=ultima; if(!rev) return '<div class="wrap"></div>';
+  var c=calif(rev.score);
+  var fallas=rev.items.filter(function(it){ return it.v==="a"||it.v==="r"; });
+  var meds=rev.items.filter(function(it){ return it.medLbl && it.med!==""; });
+  var min=Math.floor(rev.duracionSeg/60), sec=rev.duracionSeg%60;
+  var h='<div class="wrap"><p class="eyebrow">Revisión guardada</p>'+
+    '<div style="display:flex;align-items:baseline;gap:12px;margin:12px 0 4px">'+
+    '<span class="disp num t-score" style="color:'+c.c+'">'+rev.score+'%</span>'+
+    '<span class="disp t-calif" style="color:'+c.c+'">'+c.t+'</span></div>'+
+    '<p style="color:var(--muted);font-size:14px;margin:0 0 22px">'+esc(rev.areaNombre)+' · '+esc(rev.momentoNombre)+' · '+
+    esc(rev.sucursal)+' · Turno '+esc(rev.turno)+' · <span class="num">'+min+'m '+sec+'s</span>'+
+    (rev.naCount?' · '+rev.naCount+' no aplica':'')+'</p>';
+  if(meds.length){
+    h+='<div class="card" style="padding:16px;margin-bottom:14px"><p class="eyebrow" style="margin-bottom:10px">Medidas del turno</p>'+
+      meds.map(function(m,k){
+        return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0'+
+          (k?';border-top:1px solid var(--linea)':'')+'"><span>'+esc(m.medLbl)+'</span>'+
+          '<span class="num" style="font-weight:700;text-align:right">'+esc(m.med)+' '+esc(m.unidad)+
+          ' <em style="color:var(--muted);font-weight:400">(rango '+esc(m.ref)+')</em></span></div>';
+      }).join("")+'</div>';
+  }
+  h+='<div class="card" style="padding:16px;margin-bottom:20px"><p class="eyebrow" style="margin-bottom:10px">'+
+    (fallas.length?fallas.length+' punto(s) por atender':'Sin hallazgos')+'</p>'+
+    fallas.map(function(f,k){
+      return '<div style="display:flex;gap:10px;padding:7px 0;font-size:14px'+(k?';border-top:1px solid var(--linea)':'')+'">'+
+        '<span style="color:'+VAL[f.v].color+';font-weight:700">'+VAL[f.v].sig+'</span><span>'+esc(f.t)+
+        (f.nota?' <em style="color:var(--muted)">— '+esc(f.nota)+'</em>':'')+'</span></div>';
+    }).join("")+
+    (rev.acciones?'<p style="font-size:14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--linea)"><strong>Se corrige:</strong> '+
+      esc(rev.acciones)+(rev.seguimiento?' · Responsable: '+esc(rev.seguimiento):'')+'</p>':'')+'</div>'+
+    '<button class="btn btn-primary" data-a="ir" data-v="menu">Listo</button></div>';
+  return h;
+}
+
+/* ========================= acceso dirección ========================= */
+var errAcceso="";
+function vAcceso(){
+  return '<div class="wrap"><button class="link" data-a="ir" data-v="menu">‹ Regresar</button>'+
+    '<h2 class="disp t-h2" style="margin:14px 0 8px">Acceso dirección</h2>'+
+    '<p style="color:var(--muted);font-size:14px;margin:0 0 24px">Los resultados y la configuración son solo para dueños y gerentes.</p>'+
+    '<div style="margin-bottom:14px"><label class="lbl">Clave</label>'+
+    '<input class="field" id="f-clave" type="password" placeholder="••••••"></div>'+
+    (errAcceso?'<p style="color:var(--rojo);font-size:14px;font-weight:700;margin:0 0 14px">'+esc(errAcceso)+'</p>':'')+
+    '<button class="btn btn-primary" data-a="validar-clave">Entrar</button>'+
+    '<p style="color:var(--muted);font-size:12px;margin-top:22px">Si nadie ha definido la clave todavía, la primera que escribas aquí queda como la clave de dirección.</p></div>';
+}
+function validarClave(){
+  var v=document.getElementById("f-clave").value.trim();
+  if(v.length<4){ errAcceso="La clave debe tener al menos 4 caracteres."; render(); return; }
+  if(MODO==="local"){
+    var guard=lsGet("clave",null);
+    if(!guard){ lsSet("clave",v); clave=v; esAdmin=true; errAcceso=""; revs=lsGet("revs",[]); ir("panel"); return; }
+    if(guard===v){ clave=v; esAdmin=true; errAcceso=""; revs=lsGet("revs",[]); ir("panel"); }
+    else { errAcceso="Clave incorrecta."; render(); }
+    return;
+  }
+  api("resultados",{clave:v}).then(function(d){
+    if(d && d.ok){ clave=v; esAdmin=true; errAcceso=""; revs=d.revisiones||[]; ir("panel"); }
+    else { errAcceso=(d&&d.error)||"Clave incorrecta."; render(); }
+  }).catch(function(){ errAcceso="No se pudo verificar. Revisa tu conexión."; render(); });
+}
+
+/* ========================= panel ========================= */
+var fSuc="", fArea="", fMom="", fDias=30, editClave=false;
+function filtradas(){
+  var corte=new Date(Date.now()-fDias*86400000).toISOString().slice(0,10);
+  return revs.filter(function(r){
+    return r.fecha>=corte && (!fSuc||r.sucursal===fSuc) && (!fArea||r.areaId===fArea) && (!fMom||r.momento===fMom);
+  });
+}
+function vPanel(){
+  var F=filtradas();
+  var prom=F.length?Math.round(F.reduce(function(a,r){return a+r.score;},0)/F.length):0;
+  var porSuc={}, reinc={}, meds={};
+  F.forEach(function(r){
+    porSuc[r.sucursal]=porSuc[r.sucursal]||{n:0,s:0}; porSuc[r.sucursal].n++; porSuc[r.sucursal].s+=r.score;
+    r.items.forEach(function(it){
+      if(it.v==="a"||it.v==="r"){ reinc[it.t]=reinc[it.t]||{n:0,g:0}; reinc[it.t].n++; if(it.v==="r") reinc[it.t].g++; }
+      var val=parseFloat(it.med);
+      if(it.medLbl && !isNaN(val)){
+        meds[it.medLbl]=meds[it.medLbl]||{n:0,s:0,min:val,max:val,u:it.unidad,ref:it.ref};
+        var o=meds[it.medLbl]; o.n++; o.s+=val; o.min=Math.min(o.min,val); o.max=Math.max(o.max,val);
+      }
+    });
+  });
+  var listaSuc=Object.keys(porSuc).map(function(k){ return {nombre:k,prom:Math.round(porSuc[k].s/porSuc[k].n)}; })
+    .sort(function(a,b){ return b.prom-a.prom; });
+  var listaRe=Object.keys(reinc).map(function(k){ return {t:k,n:reinc[k].n,g:reinc[k].g}; })
+    .sort(function(a,b){ return b.n-a.n; }).slice(0,8);
+  var listaMed=Object.keys(meds).map(function(k){ var o=meds[k]; return {lbl:k,prom:o.s/o.n,min:o.min,max:o.max,u:o.u,ref:o.ref,n:o.n}; });
+
+  var h='<div class="wrap"><button class="link" data-a="ir" data-v="menu">‹ Regresar</button>'+
+    '<h2 class="disp t-h2" style="margin:12px 0 18px">Resultados</h2><div class="filtros" style="margin-bottom:16px">'+
+    '<select class="field" data-a="filtro" data-k="suc"><option value="">Todas las sucursales</option>'+
+    cat.sucursales.map(function(s){ return '<option value="'+esc(s)+'"'+(fSuc===s?" selected":"")+'>'+esc(s)+'</option>'; }).join("")+'</select>'+
+    '<div class="fila2"><select class="field" data-a="filtro" data-k="area"><option value="">Todas las áreas</option>'+
+    cat.areas.map(function(a){ return '<option value="'+esc(a.id)+'"'+(fArea===a.id?" selected":"")+'>'+esc(a.nombre)+'</option>'; }).join("")+'</select>'+
+    '<select class="field" data-a="filtro" data-k="mom"><option value="">Todo el turno</option>'+
+    MOMENTOS.map(function(m){ return '<option value="'+esc(m.id)+'"'+(fMom===m.id?" selected":"")+'>'+esc(m.nombre)+'</option>'; }).join("")+'</select></div>'+
+    '<div class="chiprow">'+[7,30,90].map(function(d){
+      return '<button class="chip'+(fDias===d?" on":"")+'" data-a="dias" data-v="'+d+'">'+d+' días</button>'; }).join("")+'</div></div>';
+
+  if(!F.length){
+    h+='<div class="card" style="padding:20px;text-align:center"><p style="margin:0;color:var(--muted);font-size:14px">'+
+      'No hay revisiones con estos filtros.</p></div>';
+  } else {
+    h+='<div class="card" style="padding:18px;margin-bottom:16px"><p class="eyebrow">Cumplimiento promedio</p>'+
+      '<div style="display:flex;align-items:baseline;gap:10px;margin:6px 0 10px">'+
+      '<span class="disp num t-score-sm" style="color:'+calif(prom).c+'">'+prom+'%</span>'+
+      '<span class="num" style="font-size:13px;color:var(--muted)">'+F.length+' revisiones</span></div>'+
+      '<div class="bar"><i style="width:'+prom+'%;background:'+calif(prom).c+'"></i></div></div>'+
+      '<p class="eyebrow" style="margin-bottom:4px">Por sucursal</p>'+
+      listaSuc.map(function(s){
+        return '<div class="row"><div style="flex:1"><div style="font-size:14px;font-weight:600;margin-bottom:6px">'+esc(s.nombre)+'</div>'+
+          '<div class="bar"><i style="width:'+s.prom+'%;background:'+calif(s.prom).c+'"></i></div></div>'+
+          '<span class="num" style="font-weight:700;color:'+calif(s.prom).c+';width:46px;text-align:right">'+s.prom+'%</span></div>';
+      }).join("");
+    if(listaMed.length){
+      h+='<p class="eyebrow" style="margin:26px 0 4px">Medidas registradas</p>'+
+        listaMed.map(function(m){
+          return '<div class="row"><div style="flex:1"><div style="font-size:14px">'+esc(m.lbl)+'</div>'+
+            '<div class="num" style="font-size:12px;color:var(--muted)">mín '+m.min+' · máx '+m.max+' '+esc(m.u)+' · rango '+esc(m.ref)+' · '+m.n+' tomas</div></div>'+
+            '<span class="num" style="font-weight:700">'+m.prom.toFixed(1)+' '+esc(m.u)+'</span></div>';
+        }).join("");
+    }
+    h+='<p class="eyebrow" style="margin:26px 0 4px">Lo que más falla</p>'+
+      listaRe.map(function(x){
+        return '<div class="row"><span style="font-size:14px;flex:1">'+esc(x.t)+'</span>'+
+          '<span class="num" style="font-size:13px;font-weight:700;color:'+(x.g?"var(--rojo)":"var(--ambar)")+'">'+x.n+'×</span></div>';
+      }).join("")+
+      '<button class="btn btn-ghost" style="margin-top:24px" data-a="csv">Descargar CSV para Sheets</button>';
+  }
+  h+='<div style="margin-top:34px;padding-top:20px;border-top:1px solid var(--linea)">'+
+    '<p class="eyebrow" style="margin-bottom:12px">Dirección</p>'+
+    '<button class="btn btn-ghost" data-a="ir" data-v="config">Configurar áreas</button>'+
+    (editClave
+      ? '<div style="margin-top:10px"><label class="lbl">Clave nueva</label>'+
+        '<input class="field" id="f-nueva-clave" type="password" placeholder="Mínimo 4 caracteres">'+
+        '<div class="fila2" style="margin-top:10px"><button class="btn btn-primary" data-a="guardar-clave">Guardar</button>'+
+        '<button class="btn btn-ghost" data-a="cancelar-clave">Cancelar</button></div></div>'
+      : '<button class="btn btn-ghost" style="margin-top:9px" data-a="editar-clave">Cambiar la clave</button>')+
+    '<button class="btn btn-ghost" style="margin-top:9px" data-a="cerrar-acceso">Cerrar acceso en este teléfono</button></div></div>';
+  return h;
+}
+function exportarCSV(){
+  var F=filtradas();
+  var enc=["Fecha","Hora","Auditor","Sucursal","Turno","Área","Momento","Responsable","Punto","Resultado","Medida","Unidad","Rango","Nota","Calificación %","Acciones correctivas","Responsable seguimiento"];
+  var filas=[enc];
+  F.forEach(function(r){
+    var hora=new Date(r.ts).toLocaleTimeString("es-MX");
+    r.items.forEach(function(it){
+      filas.push([r.fecha,hora,r.auditor,r.sucursal,r.turno,r.areaNombre,r.momentoNombre,r.responsable,it.t,
+        it.v?VAL[it.v].label:"Sin responder",it.med,it.unidad,it.ref,it.nota,r.score,r.acciones,r.seguimiento]);
+    });
+  });
+  var csv="\uFEFF"+filas.map(function(f){
+    return f.map(function(c){ return '"'+String(c==null?"":c).replace(/"/g,'""')+'"'; }).join(",");
+  }).join("\n");
+  var url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  var a=document.createElement("a"); a.href=url; a.download="revisiones-el-paisa-"+hoy()+".csv"; a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ========================= configuración ========================= */
+var cfgArea=null, cfgMom="inicio", editMed=null;
+function vConfig(){
+  if(!cfgArea) cfgArea=cat.areas[0].id;
+  var area=areaPorId(cfgArea), lista=area.momentos[cfgMom]||[];
+  var h='<div class="wrap"><button class="link" data-a="ir" data-v="panel">‹ Regresar</button>'+
+    '<h2 class="disp t-h2" style="margin:12px 0 6px">Configurar áreas</h2>'+
+    '<p style="color:var(--muted);font-size:13px;margin:0 0 20px">Lo que cambies aquí lo ven todas las sucursales en su siguiente revisión.</p>'+
+    '<div class="tabs" style="margin-bottom:10px">'+cat.areas.map(function(a){
+      return '<button class="'+(a.id===cfgArea?"on":"")+'" data-a="cfg-area" data-v="'+esc(a.id)+'">'+esc(a.nombre)+'</button>'; }).join("")+'</div>'+
+    '<div class="tabs" style="margin-bottom:16px">'+momsDe(area).map(function(m){
+      return '<button class="'+(m.id===cfgMom?"on":"")+'" data-a="cfg-mom" data-v="'+esc(m.id)+'">'+esc(lblMom(area,m).split(" ")[0])+'</button>'; }).join("")+'</div>';
+  h+=lista.map(function(p,k){
+    var fila='<div class="row"><span class="num" style="color:var(--muted);font-size:13px;width:22px">'+(k+1)+'</span>'+
+      '<span style="flex:1;font-size:14px">'+esc(p.t)+(p.med?' <span class="tagmed">'+esc(p.med.unidad)+'</span>':'')+'</span>'+
+      '<button class="link" data-a="med" data-v="'+k+'">'+(p.med?"Editar":"Medir")+'</button>'+
+      '<button class="link" style="color:var(--rojo)" data-a="quitar" data-v="'+k+'">Quitar</button></div>';
+    if(editMed===k){
+      var m=p.med||{lbl:"",unidad:"",ref:"",min:"",max:""};
+      fila+='<div class="card" style="padding:14px;margin:10px 0"><p class="eyebrow" style="margin-bottom:10px">Pedir una medida en este punto</p>'+
+        '<input class="field" id="m-lbl" style="margin-bottom:8px" placeholder="Qué se mide" value="'+esc(m.lbl)+'">'+
+        '<div class="fila2" style="margin-bottom:8px"><input class="field" id="m-uni" placeholder="Unidad (g, °C, L)" value="'+esc(m.unidad)+'">'+
+        '<input class="field" id="m-ref" placeholder="Rango en palabras" value="'+esc(m.ref||"")+'"></div>'+
+        '<div class="fila2" style="margin-bottom:8px"><input class="field" id="m-min" type="number" inputmode="decimal" placeholder="Mínimo (opcional)" value="'+(m.min===undefined?"":esc(m.min))+'">'+
+        '<input class="field" id="m-max" type="number" inputmode="decimal" placeholder="Máximo (opcional)" value="'+(m.max===undefined?"":esc(m.max))+'"></div>'+
+        '<p style="font-size:12px;color:var(--muted);margin:0 0 10px">El rango en palabras siempre se le muestra al encargado. Si además pones mínimo o máximo, la app le avisa sola cuando el número se sale.</p>'+
+        '<div style="display:grid;gap:8px"><button class="btn btn-primary" data-a="guardar-med" data-v="'+k+'">Guardar medida</button>'+
+        (p.med?'<button class="btn btn-ghost" data-a="quitar-med" data-v="'+k+'">Quitar medida</button>':'')+
+        '<button class="btn btn-ghost" data-a="cerrar-med">Cancelar</button></div></div>';
+    }
+    return fila;
+  }).join("");
+  if(!lista.length) h+='<p style="font-size:14px;color:var(--muted);padding:14px 0">Sin puntos todavía.</p>';
+  h+='<div style="display:grid;gap:8px;margin-top:16px"><input class="field" id="c-nuevo" placeholder="Nuevo punto de revisión">'+
+    '<button class="btn btn-primary" data-a="agregar-punto">Agregar</button></div>'+
+    '<p class="eyebrow" style="margin:32px 0 10px">Nombres de las sucursales</p>'+
+    cat.sucursales.map(function(s,k){
+      return '<input class="field" style="margin-bottom:8px" data-a="sucursal" data-v="'+k+'" value="'+esc(s)+'">'; }).join("")+
+    '<button class="btn btn-primary" style="margin-top:10px" data-a="guardar-cat">Guardar cambios</button>'+
+    '<p style="font-size:12px;color:var(--muted);margin-top:10px">Los cambios no se aplican hasta que presiones Guardar.</p></div>';
+  return h;
+}
+function guardarCatalogo(){
+  document.querySelectorAll('[data-a="sucursal"]').forEach(function(inp){
+    cat.sucursales[parseInt(inp.getAttribute("data-v"),10)]=inp.value;
+  });
+  if(MODO==="local"){ lsSet("cat",cat); aviso="Guardado solo en este dispositivo (modo prueba)."; render(); return; }
+  api("catalogo",{clave:clave,catalogo:cat}).then(function(d){
+    aviso = (d&&d.ok) ? "Cambios guardados para todas las sucursales." : "No se pudieron guardar los cambios.";
+    render();
+  }).catch(function(){ aviso="Sin conexión. Los cambios no se guardaron."; render(); });
+}
+
+/* ========================= eventos ========================= */
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-a]"); if(!b) return;
+  var a=b.getAttribute("data-a"), v=b.getAttribute("data-v");
+  if(b.tagName==="SELECT"||b.tagName==="INPUT") return;
+
+  if(a==="cerrar-aviso"){ aviso=""; render(); }
+  else if(a==="ir"){ if(v==="menu"&&pantalla==="run"){} ir(v); }
+  else if(a==="turno"){ borradorSes.turno=v; var n=document.getElementById("f-nombre").value, s=document.getElementById("f-suc").value;
+    borradorSes.nombre=n; borradorSes.sucursal=s; render();
+    document.getElementById("f-nombre").value=n; document.getElementById("f-suc").value=s; }
+  else if(a==="entrar"){
+    var nom=document.getElementById("f-nombre").value.trim(), suc=document.getElementById("f-suc").value;
+    if(!nom||!suc||!borradorSes.turno){ aviso="Falta tu nombre, la sucursal o el turno."; render(); return; }
+    ses={nombre:nom,sucursal:suc,turno:borradorSes.turno}; lsSet("ses",ses); aviso=""; ir("menu");
+  }
+  else if(a==="area"){ areaSel=v; render(); }
+  else if(a==="iniciar"){ iniciarRevision(v); }
+  else if(a==="responder"){ responder(v); }
+  else if(a==="avanzar"){ avanzar(); }
+  else if(a==="anterior"){ if(corriendo.i>0){ leerCampos(); corriendo.i--; render(); } }
+  else if(a==="salir-run"){ corriendo=null; ir("menu"); }
+  else if(a==="volver-puntos"){ leerCierre(); corriendo.fase="items"; corriendo.i=corriendo.resp.length-1; render(); }
+  else if(a==="guardar-rev"){ guardarRevision(); }
+  else if(a==="validar-clave"){ validarClave(); }
+  else if(a==="filtro"){ /* manejado en change */ }
+  else if(a==="dias"){ fDias=parseInt(v,10); render(); }
+  else if(a==="csv"){ exportarCSV(); }
+  else if(a==="editar-clave"){ editClave=true; render(); }
+  else if(a==="cancelar-clave"){ editClave=false; render(); }
+  else if(a==="guardar-clave"){
+    var nc=document.getElementById("f-nueva-clave").value.trim();
+    if(nc.length<4) return;
+    if(MODO==="local"){ lsSet("clave",nc); clave=nc; editClave=false; aviso="Clave actualizada."; render(); return; }
+    api("cambiar-clave",{clave:clave,nueva:nc}).then(function(d){
+      if(d&&d.ok){ clave=nc; editClave=false; aviso="Clave actualizada."; }
+      else aviso="No se pudo cambiar la clave.";
+      render();
+    });
+  }
+  else if(a==="cerrar-acceso"){ esAdmin=false; clave=""; revs=(MODO==="local")?lsGet("revs",[]):[]; ir("menu"); }
+  else if(a==="cfg-area"){ cfgArea=v; cfgMom="inicio"; editMed=null; render(); }
+  else if(a==="cfg-mom"){ cfgMom=v; editMed=null; render(); }
+  else if(a==="med"){ editMed=parseInt(v,10); render(); }
+  else if(a==="cerrar-med"){ editMed=null; render(); }
+  else if(a==="quitar"){ areaPorId(cfgArea).momentos[cfgMom].splice(parseInt(v,10),1); editMed=null; render(); }
+  else if(a==="quitar-med"){ areaPorId(cfgArea).momentos[cfgMom][parseInt(v,10)].med=null; editMed=null; render(); }
+  else if(a==="guardar-med"){
+    var k=parseInt(v,10), g=function(id){ return document.getElementById(id).value.trim(); };
+    var lbl=g("m-lbl"), uni=g("m-uni"); if(!lbl||!uni) return;
+    var med={lbl:lbl,unidad:uni,ref:g("m-ref")};
+    if(g("m-min")!=="") med.min=parseFloat(g("m-min"));
+    if(g("m-max")!=="") med.max=parseFloat(g("m-max"));
+    areaPorId(cfgArea).momentos[cfgMom][k].med=med; editMed=null; render();
+  }
+  else if(a==="agregar-punto"){
+    var t=document.getElementById("c-nuevo").value.trim(); if(!t) return;
+    areaPorId(cfgArea).momentos[cfgMom].push(P(t,null)); render();
+  }
+  else if(a==="guardar-cat"){ guardarCatalogo(); }
+});
+
+document.addEventListener("change",function(ev){
+  var el=ev.target; if(el.getAttribute("data-a")!=="filtro") return;
+  var k=el.getAttribute("data-k");
+  if(k==="suc") fSuc=el.value; else if(k==="area") fArea=el.value; else if(k==="mom") fMom=el.value;
+  render();
+});
+
+document.addEventListener("input",function(ev){
+  var el=ev.target;
+  if(el.id==="f-med" && corriendo){
+    corriendo.resp[corriendo.i].med=el.value;
+    var punto=areaPorId(corriendo.areaId).momentos[corriendo.momento][corriendo.i];
+    var est=evaluarMedida(punto.med,el.value);
+    var cont=document.getElementById("estado-med");
+    if(cont) cont.innerHTML = est==="fuera"
+      ? '<div class="fuera">Fuera de rango. Debe estar en '+esc(punto.med.ref)+'. Marca este punto como Incorrecto y anota qué pasó.</div>'
+      : est==="dentro" ? '<div class="dentro">Dentro de rango</div>' : '';
+    var bt=document.getElementById("b-seguir");
+    if(bt){ var listo=String(el.value).trim()!==""; bt.disabled=!listo;
+      bt.textContent = listo ? (corriendo.i<corriendo.resp.length-1?"Siguiente punto":"Terminar") : "Anota la medida para seguir"; }
+  }
+  if(el.id==="f-nota" && corriendo) corriendo.resp[corriendo.i].nota=el.value;
+});
+
+function leerCampos(){
+  var m=document.getElementById("f-med"), n=document.getElementById("f-nota");
+  if(m&&corriendo) corriendo.resp[corriendo.i].med=m.value;
+  if(n&&corriendo) corriendo.resp[corriendo.i].nota=n.value;
+}
+function responder(val){
+  var punto=areaPorId(corriendo.areaId).momentos[corriendo.momento][corriendo.i];
+  corriendo.resp[corriendo.i].v=val;
+  var necesita=(punto.med && val!=="n") || val==="a" || val==="r";
+  render();
+  if(!necesita) setTimeout(avanzar,120);
+  else setTimeout(function(){
+    var f=document.getElementById("f-med")||document.getElementById("f-nota"); if(f) f.focus();
+  },60);
+}
+function avanzar(){
+  leerCampos();
+  var r=corriendo.resp[corriendo.i];
+  var punto=areaPorId(corriendo.areaId).momentos[corriendo.momento][corriendo.i];
+  if(!r.v) return;
+  if(punto.med && r.v!=="n" && String(r.med).trim()==="") return;
+  if(corriendo.i < corriendo.resp.length-1){ corriendo.i++; render(); window.scrollTo(0,0); return; }
+  var pend=-1;
+  for(var k=0;k<corriendo.resp.length;k++) if(!corriendo.resp[k].v){ pend=k; break; }
+  if(pend>=0){ corriendo.i=pend; aviso="Falta contestar este punto."; render(); }
+  else { corriendo.fase="cierre"; aviso=""; render(); window.scrollTo(0,0); }
+}
+
+arrancar();
+</script>
+</body>
+</html>
